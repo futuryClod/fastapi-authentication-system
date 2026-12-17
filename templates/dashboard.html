@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+    <link rel="stylesheet" href="/static/dashboard.css">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <nav class="navbar">
+        <h2>My Account</h2>
+        <button class="log-out button" id="logout-button">Logout</button>
+    </nav>
+
+    <main class="dashboard">
+        <h1>Welcome, {{user.username }}!</h1>
+        <p>You have successfully logged in</p>
+
+        <div class="profile-card">
+            <h2>Account Details</h2>
+
+            <p>Username</p>
+            <h3>{{ user.username }}</h3>
+
+            <p>Email Address</p>
+            <h3>{{ user.email }}</h3>
+
+            <p>Account Status</p>
+            <h3 class="status">Active</h3>
+        </div>
+
+    </main>
+    <script src="/static/dashboard.js"></script>
+</body>
+</html>

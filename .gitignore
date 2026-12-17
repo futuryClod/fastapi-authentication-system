@@ -1,0 +1,8 @@
+venv/
+.env
+__pycache__/
+*.pyc
+users.db
+users.db-journal
+users.db-wal
+users.db-shm
