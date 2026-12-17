@@ -13,6 +13,7 @@ from auth import (
     verify_access_token
 )
 import models
+import os
 
 
 app = FastAPI()
@@ -160,7 +161,7 @@ def login_page(user: UserLogin, response: Response, db: Session = Depends(get_db
         key="access_token",
         value=access_token,
         httponly=True,
-        secure=False,
+        secure=os.getenv("ENVIRONMENT") == "production",
         samesite="lax",
         max_age = 1800
     )

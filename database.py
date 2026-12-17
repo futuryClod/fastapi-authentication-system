@@ -1,9 +1,17 @@
 from sqlalchemy import create_engine
 from sqlalchemy.orm import DeclarativeBase,sessionmaker
+import os
+from dotenv import load_dotenv
 
-DATABASE_URL = "sqlite:///./users.db"
+load_dotenv()
 
-engine = create_engine(DATABASE_URL)
+DATABASE_URL = os.environ["DATABASE_URL"]
+
+
+engine = create_engine(
+    DATABASE_URL,
+    pool_pre_ping=True
+)
 SessionLocal = sessionmaker(bind=engine)
 
 class Base(DeclarativeBase):
@@ -13,10 +21,8 @@ class Base(DeclarativeBase):
 
 def get_db():
     db = SessionLocal()
-    print("Database session created")
 
     try:
         yield db
     finally:
         db.close()
-        print("Database session closed")
