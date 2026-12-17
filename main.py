@@ -1,18 +1,18 @@
-from fastapi import FastAPI
-from pydantic import BaseModel, EmailStr, Field
-from database import Base, engine
-import models
-from fastapi import Request
+from fastapi import FastAPI, Request, Depends, HTTPException, Response
+from fastapi.responses import RedirectResponse
 from fastapi.templating import Jinja2Templates
 from fastapi.staticfiles import StaticFiles
-from fastapi import Depends
+from pydantic import BaseModel, EmailStr, Field
 from sqlalchemy.orm import Session
-from database import get_db
-from auth import hash_password, verify_password, create_access_token
-from fastapi import HTTPException
-from fastapi import Response
-from fastapi.responses import RedirectResponse
-from auth import verify_access_token
+
+from database import Base, engine, get_db
+from auth import (
+    hash_password,
+    verify_password,
+    create_access_token,
+    verify_access_token
+)
+import models
 
 
 app = FastAPI()
@@ -23,11 +23,11 @@ Base.metadata.create_all(bind=engine)
 class UserRegister(BaseModel):
     username: str = Field(min_length=3, max_length=30)
     email: EmailStr
-    password: str = Field(min_length=7, max_length=128)
+    password: str = Field(min_length=8, max_length=128)
 
 class UserLogin(BaseModel):
-    email: str
-    password: str
+    email: EmailStr
+    password: str = Field(min_length=8, max_length=128)
 
 def get_current_user(request: Request, db : Session):
     token = request.cookies.get("access_token")
